@@ -424,7 +424,7 @@ void prettyEXP(EXP *exp)
 
 void prettyLVALUE(LVALUE *lvalue)
 {
-	if(lvalue->id!=NULL) printf(lvalue->id);
+	if(lvalue->id!=NULL) printf("%s", lvalue->id);
 	else printf("this");
 	if(lvalue->member!=NULL){
 		printf("[");
