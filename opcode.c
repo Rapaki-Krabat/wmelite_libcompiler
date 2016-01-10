@@ -208,7 +208,11 @@ void PutDWORD(DWORD val){
 		buffer = realloc(buffer, buffer_size);
 	}
 	
-	*(DWORD*)(buffer+curr_ip) = val;
+	// avoid unaligned access on ARM and MIPS
+	// *(DWORD*)(buffer+curr_ip) = val;
+	DWORD tmp = val;
+	memcpy(buffer+curr_ip, &tmp, sizeof(DWORD)); 
+	
 	curr_ip += sizeof(DWORD);
 }
 
@@ -220,7 +224,11 @@ void PutFLOAT(double val){
 		buffer = realloc(buffer, buffer_size);
 	}
 	
-	*(double*)(buffer+curr_ip) = val;
+	// avoid unaligned access on ARM and MIPS
+	// *(double*)(buffer+curr_ip) = val;
+	double tmp = val;
+	memcpy(buffer+curr_ip, &tmp, sizeof(double)); 
+	
 	curr_ip += sizeof(double);
 }
 
@@ -237,7 +245,10 @@ void PutInst(int lineno, DWORD val){
 
 //////////////////////////////////////////////////////////////////////////
 void PutDWORDAt(DWORD pos, DWORD val){
-	*(DWORD*)(buffer+pos) = val;
+	// avoid unaligned access on ARM and MIPS
+	// *(DWORD*)(buffer+pos) = val;
+	DWORD tmp = val;
+	memcpy(buffer+pos, &tmp, sizeof(DWORD)); 
 }
 
 
