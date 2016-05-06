@@ -1,4 +1,8 @@
+#ifdef __MACOSX__
+#include <string.h>
+#else
 #include <malloc.h>
+#endif
 #include "symbol.h"
 #include "cleanup.h"
 

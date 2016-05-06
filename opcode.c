@@ -25,7 +25,9 @@ char[?] source_name
 
 
 /* --** Includes: **--------------------------------------------------- */
+#ifndef __MACOSX__
 #include <malloc.h>
+#endif
 #include <string.h>
 #include "tree.h"
 #include "memory.h"

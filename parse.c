@@ -59,7 +59,9 @@
   /* -*** Includes ***------------------------------------------------------------- */
 #include <stdio.h>
 #include <string.h>
+#ifndef __MACOSX__
 #include <malloc.h>
+#endif
 #include "error.h"
 #include "tree.h" 
 #include "main.h"
