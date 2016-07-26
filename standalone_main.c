@@ -214,6 +214,19 @@ __declspec(dllexport) int DefineVariable(char* Name){
 	return TRUE;	
 }
 
+static void unify_separators(char *buf)
+{
+	int len = strlen(buf);
+
+	for (int i = 0; i < len; i++)
+	{
+		if (buf[i] == '\\')
+		{
+			buf[i] = '/';
+		}
+	}
+}
+
 
 //////////////////////////////////////////////////////////////////////////
 int IsUTF8(BYTE* Buffer, int BufferSize)
@@ -224,6 +237,8 @@ int IsUTF8(BYTE* Buffer, int BufferSize)
 
 BYTE* my_DLL_LOAD_FILE(void* Data, char* Filename, DWORD* Size)
 {
+	unify_separators(Filename);
+
 	FILE *f = fopen(Filename, "rb");
 
 	if (f == NULL)
@@ -265,6 +280,7 @@ int main(int argc, char **argv)
 	BYTE* ret;
 	DWORD CompiledSize;
 
+	char inFileName[10000];
 	char outFileName[10000];
 
 	callbacks.Dll_AddError = my_DLL_ADD_ERROR;
@@ -310,13 +326,16 @@ int main(int argc, char **argv)
 	DefineVariable("self");
 	DefineVariable("this");
 
-	printf("Compiling file %s.\n", argv[1]);
+	strcpy(inFileName, argv[1]);
+	unify_separators(inFileName);
 
-	ret = CompileFile(argv[1], &CompiledSize);
+	printf("Compiling file %s.\n", inFileName);
+
+	ret = CompileFile(inFileName, &CompiledSize);
 
 	printf("Compiled script size=%d.\n", CompiledSize);
 
-	strcpy(outFileName, argv[1]);
+	strcpy(outFileName, inFileName);
 	strcat(outFileName, ".bin");
 
 	FILE *f = fopen(outFileName, "wb");
