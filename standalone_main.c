@@ -257,7 +257,7 @@ void my_DLL_ADD_ERROR(void* Data, int Line, char* Text)
 
 void my_DLL_PARSE_ELEMENT(void* Data, int Line, int Type, void* ElementData)
 {
-	printf("No idea what to do here!\n");
+	printf("No idea what to do here! Line=%d Type=%d\n", Line, Type);
 }
 
 int main(int argc, char **argv)
@@ -265,11 +265,50 @@ int main(int argc, char **argv)
 	BYTE* ret;
 	DWORD CompiledSize;
 
+	char outFileName[10000];
+
 	callbacks.Dll_AddError = my_DLL_ADD_ERROR;
 	callbacks.Dll_CloseFile = my_DLL_CLOSE_FILE;
 	callbacks.Dll_LoadFile = my_DLL_LOAD_FILE;
 
 	callbacks.Dll_ParseElement = my_DLL_PARSE_ELEMENT;
+
+	DefineFunction("LOG");
+	DefineFunction("String");
+	DefineFunction("MemBuffer");
+	DefineFunction("File");
+	DefineFunction("Date");
+	DefineFunction("Array");
+	DefineFunction("TcpClient");
+	DefineFunction("Object");
+
+	DefineFunction("Sleep");
+	DefineFunction("WaitFor");
+	DefineFunction("Random");
+	DefineFunction("SetScriptTimeSlice");
+	DefineFunction("MakeRGBA");
+	DefineFunction("MakeRGB");
+	DefineFunction("MakeHSL");
+	DefineFunction("RGB");
+	DefineFunction("GetRValue");
+	DefineFunction("GetGValue");
+	DefineFunction("GetBValue");
+	DefineFunction("GetAValue");
+	DefineFunction("GetHValue");
+	DefineFunction("GetSValue");
+	DefineFunction("GetLValue");
+	DefineFunction("Debug");
+
+	DefineFunction("ToString");
+	DefineFunction("ToInt");
+	DefineFunction("ToBool");
+	DefineFunction("ToFloat");
+
+	DefineVariable("Game");
+	DefineVariable("Math");
+	DefineVariable("Directory");
+	DefineVariable("self");
+	DefineVariable("this");
 
 	printf("Compiling file %s.\n", argv[1]);
 
@@ -277,7 +316,10 @@ int main(int argc, char **argv)
 
 	printf("Compiled script size=%d.\n", CompiledSize);
 
-	FILE *f = fopen("out.script", "wb");
+	strcpy(outFileName, argv[1]);
+	strcat(outFileName, ".bin");
+
+	FILE *f = fopen(outFileName, "wb");
 	fwrite(ret, 1, CompiledSize, f);
 	fclose(f);
 
