@@ -6,17 +6,17 @@ include $(CLEAR_VARS)
 # LOCAL_ARM_MODE := arm
 
 LOCAL_SRC_FILES:= \
-../cleanup.c \
-../error.c \
-../lex.c \
-../main.c \
-../memory.c \
-../opcode.c \
-../parse.c \
-../pretty.c \
-../symbol.c \
-../tree.c \
-../weed.c
+cleanup.c \
+error.c \
+lex.c \
+main.c \
+memory.c \
+opcode.c \
+parse.c \
+pretty.c \
+symbol.c \
+tree.c \
+weed.c
 
 LOCAL_MODULE:= libdcscomp
 
