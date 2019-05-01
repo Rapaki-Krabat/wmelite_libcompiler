@@ -23,7 +23,7 @@ LOCAL_MODULE:= libdcscomp
 LOCAL_C_INCLUDES += \
     $(LOCAL_PATH)/
 
-LOCAL_CFLAGS += -Wall -Wextra -Wcast-align -Wno-switch -Wno-unused-parameter -Wno-unused-function -Wno-pointer-sign
+LOCAL_CFLAGS += -Wall -Wextra -Wno-switch -Wno-unused-const-variable -Wno-uninitialized -Wno-unused-parameter -Wno-unused-function -Wno-pointer-sign
 
 LOCAL_LDLIBS := -ldl
 
