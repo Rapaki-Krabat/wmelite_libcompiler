@@ -8,6 +8,8 @@ extern CALLBACKS callbacks;
 extern void* ExtData;
 void FinalCleanup();
 
+// FIXME properly split into internal/external header file
+#ifndef __cplusplus
 
 typedef struct{
 	char* name;
@@ -18,6 +20,7 @@ typedef struct{
 extern TExternalSymbol* ExternalVars;
 extern TExternalSymbol* ExternalFuncs;
 
+#endif
 
 
 __declspec(dllexport) BYTE* CompileBuffer(BYTE* Buffer, char* Source, DWORD BufferSize, DWORD* CompiledSize);
