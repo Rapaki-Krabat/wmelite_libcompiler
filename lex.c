@@ -535,7 +535,9 @@ char *yytext;
 #include "memory.h"
 #include "error.h"
 
-// #define fileno _fileno
+#ifdef _WIN32
+#define fileno _fileno
+#endif
 
 extern int lineno;
 
