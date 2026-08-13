@@ -93,6 +93,20 @@ void FinalCleanup(){
 	commentDepth=0;
 }
 
+static void assure_windows_separators(char *buf)
+{
+	int len = strlen(buf);
+
+	for (int i = 0; i < len; i++)
+	{
+		if (buf[i] == '/')
+		{
+			buf[i] = '\\';
+		}
+	}
+}
+
+
 
 //////////////////////////////////////////////////////////////////////////
 // EXPORTED FUNCTIONS
@@ -119,6 +133,7 @@ __declspec(dllexport) BYTE* CompileBuffer(BYTE* Buffer, char* Source, DWORD Buff
 	symSCRIPTCOLLECTION(thescriptcollection);
 	if(errorCheck()) goto finish_error;
 	
+	assure_windows_separators(Source);
 	ret = opcodeSCRIPTCOLLECTION(thescriptcollection, Source, CompiledSize);
 	if(errorCheck()) goto finish_error;
 
