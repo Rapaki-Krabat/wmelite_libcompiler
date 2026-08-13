@@ -22,6 +22,7 @@ extern TExternalSymbol* ExternalFuncs;
 
 #endif
 
+#define __declspec(dllexport)
 
 __declspec(dllexport) BYTE* CompileBuffer(BYTE* Buffer, char* Source, DWORD BufferSize, DWORD* CompiledSize);
 __declspec(dllexport) BYTE* CompileFile(char* Filename, DWORD* CompiledSize);
